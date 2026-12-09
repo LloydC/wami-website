@@ -1,11 +1,27 @@
-<script setup></script>
+<script setup>
+import { watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+import { useI18n } from '@/i18n'
+
+const route = useRoute()
+const { locale, messages } = useI18n()
+
+watch(
+  [locale, () => route.name, messages],
+  () => {
+    const titles = {
+      home: messages.value.meta.homeTitle,
+      privacy: messages.value.meta.privacyTitle,
+      terms: messages.value.meta.termsTitle,
+    }
+    document.title = titles[route.name] ?? messages.value.meta.homeTitle
+    document.documentElement.lang = locale.value
+  },
+  { immediate: true },
+)
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <RouterView />
 </template>
-
-<style scoped></style>
