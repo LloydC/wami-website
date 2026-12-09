@@ -1,38 +1,41 @@
 # wami-website
 
-This template should help get you started developing with Vue 3 in Vite.
+Marketing site for Wami, the live map of what’s happening tonight in Abidjan. Built with Vue 3 and Vite.
 
-## Recommended IDE Setup
+## Pages
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+English and French share the same screens. `/` redirects to `/en`. The header switcher keeps the current page when the language changes.
 
-## Recommended Browser Setup
+| Page | English | French |
+| --- | --- | --- |
+| Home | `/en` | `/fr` |
+| Privacy | `/en/privacy` | `/fr/privacy` |
+| Terms and conditions | `/en/terms` | `/fr/terms` |
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+The home page covers the map preview, features, events, communities, and the download block. Privacy and terms share one layout, with a table of contents. Copy for both languages lives in `src/locales/en.js` and `src/locales/fr.js`.
 
-## Customize configuration
+## Favicon
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+`public/favicon.svg` is the Wami wordmark: cream **wami** on the dark background, with the orange dot on the i. `public/favicon.ico` is the same mark for older browsers, and `public/apple-touch-icon.png` is the home-screen icon.
 
-## Project Setup
+## Project setup
+
+Node `^22.18.0` or `>=24.12.0`.
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### Development
 
 ```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
+### Production build
 
 ```sh
 npm run build
 ```
+
+Preview the build locally with `npm run preview`.
